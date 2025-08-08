@@ -1,6 +1,5 @@
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
 import '../../services/api_service.dart';
 
 class VehicleListController extends GetxController {
@@ -18,7 +17,6 @@ class VehicleListController extends GetxController {
     fetchVehicles();
   }
 
-  /// Fetch vehicles with pagination
   Future<void> fetchVehicles({bool reset = false}) async {
     if (reset) {
       vehicles.clear();
@@ -66,6 +64,5 @@ class VehicleListController extends GetxController {
     hasMore.value = true;
     fetchVehicles();
   }
-
 
 }

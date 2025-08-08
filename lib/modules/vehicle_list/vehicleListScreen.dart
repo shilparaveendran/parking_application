@@ -44,7 +44,7 @@ class VehicleListScreen extends StatelessWidget {
         onPressed: () {
           Get.to(() => VehicleAddScreen())?.then((value) {
             if (value == true) {
-              controller.refreshList(); // refresh after add
+              controller.refreshList();
             }
           });
         },
@@ -141,7 +141,7 @@ class VehicleListScreen extends StatelessWidget {
                               Get.to(() => VehicleUpdateScreen(vehicle: vehicle))
                                   ?.then((value) {
                                 if (value == true) {
-                                  controller.refreshList(); // refresh after update
+                                  controller.refreshList();
                                 }
                               });
                             },

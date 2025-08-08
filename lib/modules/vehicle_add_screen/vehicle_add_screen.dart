@@ -138,7 +138,7 @@ class VehicleAddScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              SizedBox(height: 20),
+              const SizedBox(height: 20),
               isLoading.value
                   ? Center(child: CircularProgressIndicator())
                   : ElevatedButton(
@@ -147,7 +147,7 @@ class VehicleAddScreen extends StatelessWidget {
                   padding: EdgeInsets.symmetric(vertical: 14),
                 ),
                 onPressed: () => createVehicle(),
-                child: Text(
+                child: const Text(
                   'Add Vehicle',
                   style: TextStyle(
                     color: Colors.white,

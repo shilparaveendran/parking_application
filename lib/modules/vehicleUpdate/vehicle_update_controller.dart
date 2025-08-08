@@ -23,7 +23,6 @@ class VehicleUpdateController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    // Initialize controllers with existing vehicle data
     nameController = TextEditingController(text: vehicle['_name'] ?? '');
     vehicleNumberController = TextEditingController(text: vehicle['_number'] ?? '');
     modelController = TextEditingController(text: vehicle['_model'] ?? '');
@@ -66,12 +65,10 @@ class VehicleUpdateController extends GetxController {
           colorText: Colors.white,
         );
 
-        // Refresh the vehicle list if it's registered
         if (Get.isRegistered<VehicleListController>()) {
           Get.find<VehicleListController>().refreshList();
         }
 
-        // Navigate to vehicle list screen
         Get.off(() => VehicleListScreen());
 
       } else {

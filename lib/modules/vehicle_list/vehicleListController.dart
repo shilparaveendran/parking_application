@@ -18,16 +18,11 @@ class VehicleListController extends GetxController {
     fetchVehicles(reset: true);
   }
 
-  /// Fetch vehicles with pagination
   Future<void> fetchVehicles({bool reset = false}) async {
-    // If reset is false and there are no more items, don't fetch
     if (!reset && !hasMore.value) return;
-
-    // Prevent multiple simultaneous requests
     if (isLoading.value && !reset) return;
 
     try {
-      // Reset pagination if needed
       if (reset) {
         skip = 0;
         vehicles.clear();
@@ -53,7 +48,6 @@ class VehicleListController extends GetxController {
         } else {
           vehicles.addAll(data);
           skip += limit;
-          // Check if we received fewer items than requested (indicates end of data)
           if (data.length < limit) {
             hasMore.value = false;
           }
@@ -75,7 +69,6 @@ class VehicleListController extends GetxController {
   /// Delete a vehicle
   Future<void> deleteVehicle(String vehicleId) async {
     try {
-      // Show confirmation dialog
       bool? shouldDelete = await Get.dialog<bool>(
         AlertDialog(
           title: Text('Delete Vehicle'),
@@ -96,7 +89,6 @@ class VehicleListController extends GetxController {
 
       if (shouldDelete != true) return;
 
-      // Show loading
       Get.dialog(
         Center(child: CircularProgressIndicator()),
         barrierDismissible: false,
@@ -110,20 +102,15 @@ class VehicleListController extends GetxController {
         vehicleId: vehicleId,
       );
 
-      // Close loading dialog
       Get.back();
 
       if (response.statusCode == 200) {
         Get.snackbar('Success', 'Vehicle deleted successfully');
-        // Remove the vehicle from the local list immediately
         vehicles.removeWhere((vehicle) => vehicle['_id'] == vehicleId);
-        // Optionally refresh the entire list to ensure consistency
-        // refreshList();
       } else {
         Get.snackbar('Error', 'Failed to delete vehicle');
       }
     } catch (e) {
-      // Close loading dialog if it's open
       if (Get.isDialogOpen == true) Get.back();
       Get.snackbar('Error', 'Failed to delete vehicle: ${e.toString()}');
     }

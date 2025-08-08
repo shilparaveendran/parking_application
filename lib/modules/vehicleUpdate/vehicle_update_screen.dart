@@ -25,7 +25,6 @@ class VehicleUpdateScreen extends StatelessWidget {
           key: controller.formKey,
           child: ListView(
             children: [
-              // Vehicle Name Field
               TextFormField(
                 controller: controller.nameController,
                 decoration: InputDecoration(
@@ -58,7 +57,6 @@ class VehicleUpdateScreen extends StatelessWidget {
               ),
               const SizedBox(height: 16),
 
-              // Vehicle Model Field
               TextFormField(
                 controller: controller.modelController,
                 decoration: InputDecoration(
@@ -74,7 +72,6 @@ class VehicleUpdateScreen extends StatelessWidget {
               ),
               const SizedBox(height: 16),
 
-              // Vehicle Color Field
               TextFormField(
                 controller: controller.colorController,
                 decoration: InputDecoration(
@@ -90,7 +87,6 @@ class VehicleUpdateScreen extends StatelessWidget {
               ),
               const SizedBox(height: 24),
 
-              // Update Button
               ElevatedButton(
                 onPressed: controller.isLoading.value
                     ? null

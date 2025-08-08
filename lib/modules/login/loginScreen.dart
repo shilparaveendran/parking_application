@@ -16,10 +16,9 @@ class LoginScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // Parking Image
               CircleAvatar(
                 radius: 50,
-                backgroundImage: AssetImage('assets/parking_logo.png'),
+                backgroundImage: AssetImage('assets/parking.jpg'),
                 backgroundColor: Colors.grey[200],
               ),
               SizedBox(height: 24),
@@ -42,7 +41,6 @@ class LoginScreen extends StatelessWidget {
               ),
               SizedBox(height: 32),
 
-              // Mobile field
               TextField(
                 controller: mobileController,
                 decoration: InputDecoration(
@@ -55,8 +53,6 @@ class LoginScreen extends StatelessWidget {
                 keyboardType: TextInputType.phone,
               ),
               SizedBox(height: 16),
-
-              // Password field
               TextField(
                 controller: passwordController,
                 decoration: InputDecoration(
@@ -67,10 +63,10 @@ class LoginScreen extends StatelessWidget {
                   prefixIcon: Icon(Icons.lock),
                 ),
                 obscureText: true,
+                keyboardType: TextInputType.number,
               ),
               SizedBox(height: 24),
 
-              // Login Button
               Obx(() => loginController.isLoading.value
                   ? CircularProgressIndicator()
                   : SizedBox(
