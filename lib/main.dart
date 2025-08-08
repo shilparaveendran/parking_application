@@ -1,10 +1,10 @@
+// main.dart
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'modules/login/loginScreen.dart';
-import 'modules/login/login_controller.dart';
+import 'package:my_parking_app/modules/login/login_binding.dart';
+import 'appPages.dart';
 
 void main() {
-  Get.put(LoginController());
   runApp(const MyApp());
 }
 
@@ -16,11 +16,13 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Parking App',
+      initialRoute: '/login',
+      initialBinding: LoginBinding(),
+      getPages: appPages,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
         useMaterial3: true,
       ),
-      home: LoginScreen(), // First loaded screen is the login screen
     );
   }
 }

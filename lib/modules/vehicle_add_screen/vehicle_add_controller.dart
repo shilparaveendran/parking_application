@@ -2,7 +2,7 @@ import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../services/api_service.dart';
 
-class VehicleListController extends GetxController {
+class VehicleAddController extends GetxController {
   final ApiService _apiService = ApiService();
 
   var vehicles = [].obs;
@@ -56,13 +56,4 @@ class VehicleListController extends GetxController {
       isLoading.value = false;
     }
   }
-
-  /// Refresh list (used after create/update/delete)
-  void refreshList() {
-    vehicles.clear();
-    skip = 0;
-    hasMore.value = true;
-    fetchVehicles();
-  }
-
 }
